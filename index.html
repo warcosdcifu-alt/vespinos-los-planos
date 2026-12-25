@@ -309,7 +309,7 @@ const NIVELES = [
   { n:'Maestro', v:1.13,ia:.97 },
 ];
 const PUNTOS = [20,17,15,13,12,11,10,9,8,7,6,5,4,3,2,1];
-const VERSION = '1.6, modificada el 25-12-2026 a las 04:19';
+const VERSION = '1.7, modificada el 25-12-2026 a las 04:24';
 </script>
 <script>// Convierte los puntos de un circuito en una carretera medida cada ~3 metros.
 function trazar(c) {
@@ -827,7 +827,7 @@ const Son = { ctx:null, musica:true, activo:true,
 <script>{
 const $=i=>document.getElementById(i), lim=(x,a,b)=>x<a?a:x>b?b:x, ang=a=>Math.atan2(Math.sin(a),Math.cos(a)), hacia=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt));
 const calma=matchMedia('(prefers-reduced-motion: reduce)').matches, dedo=()=>matchMedia('(pointer: coarse)').matches||(navigator.maxTouchPoints>0&&!matchMedia('(hover: hover)').matches); let tactil=dedo();
-const guardado=(()=>{ try { return JSON.parse(localStorage.getItem('vespinos-ferralla')||'{}'); } catch(e) { return {}; } })();
+const guardado=(()=>{ try { return JSON.parse(localStorage.getItem('vespinos-ferralla')||(window.VozMovil&&VozMovil.viejo&&VozMovil.viejo())||'{}'); } catch(e) { return {}; } })();
 const S=Object.assign({ corredor:0, moto:0, nivel:1, son:true, musica:true, voces:true, gasAuto:false, objAuto:false, records:{}, copas:{} }, guardado);
 const guarda=()=>{ try { localStorage.setItem('vespinos-ferralla',JSON.stringify(S)); } catch(e) {} };
 S.auto=true; S.corredor%=CORREDORES.length; const VUELTAS=3, ESC=1.62, VBASE=40;
@@ -876,7 +876,7 @@ const Red={ on:false, host:false, yo:0, sala:'', jug:[], corre:false, espera:fal
   crea(n=0) { this.sal(true); this.fase='conecta'; this.msg('Creando la sala…'); this.pinta(); const L='ABCDEFGHJKLMNPRSTUVXYZ',a=new Uint32Array(4); crypto.getRandomValues(a); const c=[...a].map(x=>L[x%L.length]).join(''),p=this.peer=this.crearPeer(this.id(c));
     p.on('open',()=>{ if (this.peer!==p) return; Object.assign(this,{on:true,host:true,yo:0,sala:c,sig:1,fase:'sala',jug:[{d:0,c:S.corredor,m:S.moto}]}); this.msg(''); this.pinta(); });
     p.on('connection',q=>this.llega(q)); p.on('disconnected',()=>{ if (this.peer===p&&this.on) setTimeout(()=>{ if (this.peer===p&&!p.destroyed&&p.disconnected) try { p.reconnect(); } catch(e) {} },1500); });
-    p.on('error',e=>{ if (this.peer!==p) return; if (!this.on&&e.type==='unavailable-id'&&n<4) return this.crea(n+1); if (!this.on) this.falla('No se ha podido crear la sala. Mira si tienes internet y prueba otra vez.'); }); },
+    p.on('error',e=>{ if (this.peer!==p) return; if (!this.on&&e.type==='unavailable-id'&&n<4) return this.crea(n+1); if (!this.on) this.falla('No se ha podido crear la sala. Mira si tienes internet y prueba otra vez.'+(/github\.io$/.test(location.hostname)||location.protocol==='file:'?'':' Para jugar con amigos, entra por '+this.WEB)); }); },
   entra(c,n=0) { c=(c||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4); if (c.length<4) return this.msg('El código son 4 letras.',true); this.sal(true); this.fase='conecta'; this.msg(n?`Buscando la sala ${c}… El que la creó tiene que tener el juego abierto en la pantalla.`:'Entrando en la sala '+c+'…'); const otra=t=>{ if (n>=25) return this.falla(t); this.fase='conecta'; setTimeout(()=>{ if (this.peer===p&&!this.on) this.entra(c,n+1); },3500); }; this.pinta(); const p=this.peer=this.crearPeer();
     const t=setTimeout(()=>{ if (this.peer===p&&!this.on) otra('No se ha podido entrar. Mirad que el código sea ese y que la sala siga abierta.'); },12000);
     p.on('open',()=>{ if (this.peer!==p) return; const q=this.nudo=p.connect(this.id(c),{reliable:true,serialization:'json'}); q.on('open',()=>{ this.sala=c; this.sil=0; q.send({t:'hola',v:this.V,c:S.corredor,m:S.moto}); }); q.on('data',m=>{ if (this.peer===p) this.oyeCli(m); }); q.on('close',()=>{ if (this.peer===p&&this.on) this.sinHost(); }); });
