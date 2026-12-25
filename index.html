@@ -113,7 +113,7 @@ svg path{fill:none;stroke:#fff;stroke-width:6;stroke-linejoin:round;paint-order:
 #sEsp{left:50%;top:45%;transform:translate(-50%);background:#06180de0;padding:12px 22px;font-size:22px;font-weight:800;border-radius:8px;white-space:nowrap}
 #sMsg{min-height:1.3em;margin:0 0 8px;font-weight:700;color:var(--am)}#sMsg.mal{color:#ffb199}#sCaja{font-size:30px;font-weight:800;font-family:inherit;letter-spacing:.2em;width:6.2em;padding:10px 14px;text-transform:uppercase;border-radius:6px;border:2px solid #ffffff80;background:#06180d;color:#fff}#sCod{display:block;font:400 58px/1 "Saira Stencil One",Impact,sans-serif;color:var(--am);letter-spacing:.08em}.sc{align-items:center;gap:22px}
 #sJug{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}#sJug li{display:flex;align-items:center;gap:10px;background:#06180d99;border:2px solid #ffffff30;border-radius:8px;padding:6px 12px;font-weight:800;font-size:19px}#sJug li.aus{opacity:.6}#sJug li.yo{border-color:var(--am)}#sJug img{width:52px;height:52px}#sJug small{display:block;font-size:14px;font-weight:600;opacity:.85}#sJug b{margin-left:auto;color:var(--am)}button:disabled{opacity:.35}#sHost{margin-top:14px}#sRel u{text-decoration:none;color:var(--am);margin-left:8px}
-</style><script>window.WEBV='bfed6ca1'</script>
+</style><script>window.WEBV='7546df88'</script>
 </head><body>
 <canvas id="lona"></canvas>
 <div id="hud" hidden>
@@ -311,7 +311,7 @@ const NIVELES = [
   { n:'Maestro', v:1.13,ia:.97 },
 ];
 const PUNTOS = [20,17,15,13,12,11,10,9,8,7,6,5,4,3,2,1];
-const VERSION = '1.8.2, modificada el 25-12-2026 a las 18:18';
+const VERSION = '1.8.3, modificada el 25-12-2026 a las 18:26';
 </script>
 <script>// Convierte los puntos de un circuito en una carretera medida cada ~3 metros.
 function trazar(c) {
@@ -1069,7 +1069,7 @@ function creaKart(c,m,puesto,yo) {
   const mo=MOTOS[m],k={c,m,yo,n:CORREDORES[c].n,puesto:puesto+1,vuelta:-1,vel:0,vy:0,kx:0,kz:0,giro:0,in:{giro:0,freno:0,derrape:false},der:0,carga:0,turbo:0,trompo:0,lio:0,sucio:0,casco:0,inv:0,obj:null,cant:0,tObj:0,pat:0,patCd:azar(6,24),aire:0,enAire:false,alzado:0,fin:0,tVuelta:0,mejor:0,sesgo:azar(-.5,.5),tSesgo:azar(3),tIA:0,goma:1,rueda:0,cae:0,rebufo:0,
     vmax:VBASE*NIVELES[demo?1:Red.corre?Red.niv:S.nivel].v*(1+(mo.vel-3)*.022),ace:15+mo.ace*2.6,man:1.6+mo.man*.115,masa:.75+mo.peso*.12,talento:azar(.965,1.01)-puesto*.0025}; if (yo) k.patCd=0;
   const fila=puesto>>1,l=(puesto%2?-1:1)*T.hw*.4,P=pose(-4-Math.round(fila*2.4)-(puesto%2),l); k.x=P.x;k.z=P.z;k.y=P.y;k.idx=(T.N-4-Math.round(fila*2.4)-(puesto%2)); ubica(k); k.dir=k.vd=rumbo(k.idx);
-  const R=new THREE.Group(),I=new THREE.Group(),M=dameMoto(mo),F=dameFerralla(c); F.grupo.scale.setScalar(1); F.grupo.rotation.set(0,0,0); F.md.set(-.33,.18,.62); F.mi.set(.33,.18,.62); F.pd.set(-.18,-.55,.44); F.pi.set(.18,-.55,.44); F.coloca(); F.cabeza.rotation.set(0,0,0); F.grupo.position.set(0,.9,-.36); I.add(M.grupo,F.grupo); if (CORREDORES[c].alcohol) { k.alc=azar(4,9); M.grupo.add(dameBarril(mo.t)); } k.trago=azar(1,5); k.cala=azar(4); R.add(I); R.scale.setScalar(ESC); k.R=R;k.I=I;k.M=M;k.F=F;k.tri=mo.t==='triciclo'||mo.t==='motocarro';
+  const R=new THREE.Group(),I=new THREE.Group(),M=dameMoto(mo),F=dameFerralla(c); F.grupo.visible=true; for (const [q,g] of F.altas||(F.altas=mallasDe(F.grupo).map(q=>[q,q.geometry]))) { q.geometry=g; q.visible=true; } F.grupo.scale.setScalar(1); F.grupo.rotation.set(0,0,0); F.md.set(-.33,.18,.62); F.mi.set(.33,.18,.62); F.pd.set(-.18,-.55,.44); F.pi.set(.18,-.55,.44); F.coloca(); F.cabeza.rotation.set(0,0,0); F.grupo.position.set(0,.9,-.36); I.add(M.grupo,F.grupo); if (CORREDORES[c].alcohol) { k.alc=azar(4,9); M.grupo.add(dameBarril(mo.t)); } k.trago=azar(1,5); k.cala=azar(4); R.add(I); R.scale.setScalar(ESC); k.R=R;k.I=I;k.M=M;k.F=F;k.tri=mo.t==='triciclo'||mo.t==='motocarro';
   k.mano=new THREE.Mesh(GEO_OBJ.barra,MAT.pintura); k.mano.scale.setScalar(.42); k.mano.position.set(0,-.36,.06); k.mano.visible=false; F.ext.ad.add(k.mano); if (tactil) for (const q in F.ext) F.ext[q].castShadow=false;
   const d=lienzo(96,72,(x,w,h)=>{ x.fillStyle='#ffd21f'; x.fillRect(0,0,w,h); x.fillStyle='#111'; x.font='900 58px Impact,"Saira Stencil One",sans-serif'; x.textAlign='center'; x.textBaseline='middle'; x.fillText(c+1,w/2,h/2+3); }), ds=new THREE.Mesh(new THREE.PlaneGeometry(.34,.26),new THREE.MeshBasicMaterial({map:d})); ds.position.set(0,.3,-.135-.02*CORREDORES[c].gordo); ds.rotation.set(-.2,PI,0,'YXZ'); F.grupo.add(ds); k.placa=ds; k.mall=[...mallasDe(M.grupo),...mallasDe(F.grupo)].filter(m=>BAJA.has(m.geometry)).map(m=>({m,a:m.geometry,b:BAJA.get(m.geometry)})); k.lod=0; k.lejos=fundir(I,m+'_'+c); I.add(k.lejos);
   const lio=new Pieza(); for (let i=0;i<6;i++) lio.aro(.62,.02,0xaab0b6,0,.5+i*.16,-.2,PI/2+azar(-.5,.5),azar(-.4,.4)); k.mLio=malla(lio); k.mLio.visible=false; I.add(k.mLio);
