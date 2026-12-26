@@ -116,7 +116,7 @@ svg path{fill:none;stroke:#fff;stroke-width:6;stroke-linejoin:round;paint-order:
 #sEsp{left:50%;top:45%;transform:translate(-50%);background:#06180de0;padding:12px 22px;font-size:22px;font-weight:800;border-radius:8px;white-space:nowrap}
 #sMsg{min-height:1.3em;margin:0 0 8px;font-weight:700;color:var(--am)}#sMsg.mal{color:#ffb199}#sCaja{font-size:30px;font-weight:800;font-family:inherit;letter-spacing:.2em;width:6.2em;padding:10px 14px;text-transform:uppercase;border-radius:6px;border:2px solid #ffffff80;background:#06180d;color:#fff}#sCod{display:block;font:400 58px/1 "Saira Stencil One",Impact,sans-serif;color:var(--am);letter-spacing:.08em}.sc{align-items:center;gap:22px}
 #sJug{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}#sJug li{display:flex;align-items:center;gap:10px;background:#06180d99;border:2px solid #ffffff30;border-radius:8px;padding:6px 12px;font-weight:800;font-size:19px}#sJug li.aus{opacity:.6}#sJug li.yo{border-color:var(--am)}#sJug img{width:52px;height:52px}#sJug small{display:block;font-size:14px;font-weight:600;opacity:.85}#sJug b{margin-left:auto;color:var(--am)}button:disabled{opacity:.35}#sHost{margin-top:14px}#sRel u{text-decoration:none;color:var(--am);margin-left:8px}
-</style><script>window.WEBV='95196050'</script>
+</style><script>window.WEBV='71bca88f'</script>
 </head><body>
 <canvas id="lona"></canvas>
 <div id="hud" hidden>
@@ -283,7 +283,7 @@ const CORREDORES = [
   { n:'El Tachu',      alcohol:1, mono:0x35a848, casco:0x2b2d31, rasgo:'tachuelas', gordo:1.02, voz:.7 },
   { n:'El Pollo',      mono:0x1c7d2e, casco:0xffa21f, rasgo:'pollo',     gordo:.88,  voz:1.9 },
   { n:'Rosqueras Peña', mono:0x147a45, casco:0x9aa1a8, rasgo:'barba',     gordo:1.26, voz:.55 },
-  { n:'Rosqueras',     mono:0x27a85a, casco:0x8a3fd1, rasgo:'rosqueras', gordo:1.2,  voz:1.25 },
+  { n:'Popeye',        mono:0x27a85a, casco:0xffffff, rasgo:'popeye',    gordo:1.1,  voz:.65, frases:['¡Que saco las espinacas!','¡Marineros de agua dulce!','¡Con estos brazos doblo la del treinta y dos!','¡{n}, te hago un nudo marinero!','¡Una lata de espinacas y os ato la losa entera!'] },
   { n:'El Farru',      mono:0x2f9e2a, casco:0xf2c21c, rasgo:'farru',     gordo:1.06, voz:.85, frases:['¡A tal fecha, a tal hora, a tal!','¿Sabes o no?','¡Son las {h}, mascahierros!','¡A las {h} te quiero en la gorrina!','¡Eso lo modificas, aún!','¡Apunta: a tal hora, a tal!'] },
   { n:'Miguelón', cargo:'Encargado', mono:0x1a8a45, casco:0xffffff, rasgo:'encargado', gordo:1.28, voz:.55, frases:['¡Venga, que esto no se ata solo!','¡Quiero esa losa para hoy!','¡Que viene el hormigón!','¡Menos cháchara y más tenaza!','¡{n}, a tu sitio!','¡Que soy el encargado, mascahierros!'] },
   { n:'Blas', cargo:'Jefe', mono:0x0e6e3a, casco:0xe0a81a, rasgo:'jefe', gordo:1.14, voz:.7, frases:['¡Aquí mando yo!','¡Al jefe no se le adelanta!','¡{n}, a mi despacho!','¡Mañana a las siete, sin falta!','¡Esa moto la he pagado yo!'] },
@@ -319,7 +319,7 @@ const NIVELES = [
   { n:'Maestro', v:1.17,ia:1.02,cola:.045,garra:.42 },
 ];
 const PUNTOS = [20,17,15,13,12,11,10,9,8,7,6,5,4,3,2,1];
-const VERSION = '1.11, modificada el 26-12-2026 a las 16:06';
+const VERSION = '1.12, modificada el 26-12-2026 a las 17:40';
 </script>
 <script>// Convierte los puntos de un circuito en una carretera medida cada ~3 metros.
 function trazar(c) {
@@ -523,6 +523,7 @@ function crearFerralla(c) {
   // cinturón de ferralla: tenazas, metro y rollo de alambre
   p.caja(.07,.13,.06,0x6a4320,.19*g,-.02,-.05); for (const s of [-1,1]) p.via([[.19*g,.04,-.05],[.19*g+s*.012,.13,-.06],[.19*g+s*.03,.2,-.07]],.011,0xd22a1f,6); p.cil(.05,.05,.04,0xffd21f,-.2*g,.0,.02,0,0,PI/2,14); p.aro(.055,.016,ACERO,-.17*g,-.02,-.12,.3,.6,0,PI*2,14);
   if (r==='rosqueras') for (let i=0;i<7;i++) { const a=-1.2+i*.4, [Y,Z]=ty(.36-Math.cos(a)*.1,.2); p.aro(.042,.022,i%2?0xc98238:0xf2a0c0,Math.sin(a)*.17,Y,Z-Math.abs(a)*.03,IN,0,0,PI*2,12); }
+  if (r==='popeye') { for (const s of [-1,1]) p.via([[s*.1,...ty(.47,-.06)],[s*.13,...ty(.42,.13)],[0,...ty(.28,.205)]],.022,0x1c3f8f,10); p.bola(.03,0xd22a1f,0,...ty(.27,.212),1.2,1,.7,10); const [Y,Z]=ty(.04,-.02); p.cil(.05,.05,.12,0x2f8f3a,-.25*g,Y,Z,0,0,0,16); p.cil(.052,.052,.012,CROMO,-.25*g,Y+.06,Z,0,0,0,16); p.cil(.052,.052,.012,CROMO,-.25*g,Y-.06,Z,0,0,0,16); }
   if (r==='bodegas') { p.bola(.09,0x7a3b1c,.24*g,.12,.08,.7,1.2,.6); p.cil(.02,.03,.06,0x2a1a10,.24*g,.24,.08); }
   if (r==='farru') { // reloj de pared colgado al cuello, puesto en hora de verdad
     const [Y,Z]=ty(.2,.235), en=(x,y,z=0)=>[x,Y+y*Math.cos(IN),Z+y*Math.sin(IN)+z], ah=new Date(), hm=ah.getMinutes()/60, m=hm*PI*2, H=(ah.getHours()%12+hm)/12*PI*2;
@@ -543,7 +544,7 @@ function crearFerralla(c) {
   const LB=.3, LP=.43, ext={};
   for (const s of [-1,1]) { const L=s<0?'d':'i';
     ext['b'+L]=hueso(q=>{ q.bola(.088,v,0,0,0,1,1,1,14); q.cil(.083,.064,LB,v,0,-LB/2,0,0,0,0,14); q.cil(.076,.074,.035,REF,0,-.15,0,0,0,0,14); q.bola(.066,v,0,-LB,0,1,1,1,12); });
-    ext['a'+L]=hueso(q=>{ q.cil(.063,.05,LB-.05,v,0,-LB/2+.02,0,0,0,0,14); q.cil(.058,.056,.03,REF,0,-.13,0,0,0,0,14); q.cil(.056,.06,.05,0xc8922c,0,-LB+.05,0,0,0,0,12); q.bola(.05,0xe0a83c,0,-LB,0,1,1.05,.75,12); for (let i=0;i<4;i++) { q.tubo([-.033+i*.022,-LB-.03,.0],[-.034+i*.0225,-LB-.075,.022],.0125,0xe0a83c,6); q.tubo([-.034+i*.0225,-LB-.075,.022],[-.034+i*.0225,-LB-.075,.055],.0115,0xd49a30,6); } q.tubo([s*-.045,-LB+.005,.01],[s*-.062,-LB-.04,.045],.014,0xe0a83c,6); });
+    ext['a'+L]=hueso(q=>{ if (r==='popeye') { q.cil(.07,.074,.05,v,0,-.02,0,0,0,0,14); q.bola(.088,PIEL,0,-.155,0,1.05,1.3,1.05,16); for (const w of [-1,1]) { const x=w*.093,T=0x24407e; q.tubo([x,-.115,0],[x,-.195,0],.008,T,5); q.tubo([x,-.135,-.025],[x,-.135,.025],.007,T,5); q.tubo([x,-.17,-.036],[x,-.197,0],.008,T,5); q.tubo([x,-.17,.036],[x,-.197,0],.008,T,5); } } else { q.cil(.063,.05,LB-.05,v,0,-LB/2+.02,0,0,0,0,14); q.cil(.058,.056,.03,REF,0,-.13,0,0,0,0,14); } q.cil(.056,.06,.05,0xc8922c,0,-LB+.05,0,0,0,0,12); q.bola(.05,0xe0a83c,0,-LB,0,1,1.05,.75,12); for (let i=0;i<4;i++) { q.tubo([-.033+i*.022,-LB-.03,.0],[-.034+i*.0225,-LB-.075,.022],.0125,0xe0a83c,6); q.tubo([-.034+i*.0225,-LB-.075,.022],[-.034+i*.0225,-LB-.075,.055],.0115,0xd49a30,6); } q.tubo([s*-.045,-LB+.005,.01],[s*-.062,-LB-.04,.045],.014,0xe0a83c,6); });
     ext['m'+L]=hueso(q=>{ q.bola(.108,v,0,0,0,1,1,1,14); q.cil(.104,.08,LP,v,0,-LP/2,0,0,0,0,14); q.caja(.02,.13,.11,osc,s*.092,-.2,0); q.caja(.024,.02,.115,cla,s*.093,-.14,0); q.bola(.082,v,0,-LP,0,1,1,1,12); q.bola(.075,0x2b2d30,0,-LP+.01,.035,1.05,1.15,.75,12); });
     ext['p'+L]=hueso(q=>{ q.cil(.08,.064,LP-.1,v,0,-LP/2+.04,0,0,0,0,14); q.cil(.075,.073,.035,REF,0,-.2,0,0,0,0,14); q.cil(.074,.07,.12,BOTA,0,-LP+.05,0,0,0,0,14); q.cil(.08,.08,.025,0xd9c7a0,0,-LP+.115,0,0,0,0,14); q.bola(.075,BOTA,0,-LP-.01,.045,.85,.72,1.55,14); q.bola(.06,0x5d3c22,0,-LP-.005,.115,1.05,.85,.8,12); q.caja(.12,.026,.25,0x191512,0,-LP-.056,.045); for (let i=0;i<3;i++) q.caja(.07,.008,.012,0xe8d9b0,0,-LP+.04-i*.018,.072+i*.012); });
   }
@@ -555,7 +556,7 @@ function crearFerralla(c) {
   const H=new THREE.Group(), h=new Pieza(), pelo=r==='planos'?0x8d8d8d:r==='paca'?0x7a2f1a:r==='pollo'?0xd98a2a:0x2a1f18, piel=r==='bodegas'?0xdf9478:r==='odor'?0xc9a06a:PIEL;
   h.cil(.062,.075,.12,piel,0,-.14,-.01,0,0,0,16); h.bola(.138,piel,0,.01,0,.93,1.05,1,26); h.bola(.1,piel,0,-.065,.035,1.02,.72,1,20); for (const s of [-1,1]) { h.bola(.04,piel,s*.062,-.03,.095,1,.8,.6,12); h.bola(.034,piel,s*.13,-.005,-.005,.45,1,.75,12); h.bola(.018,0xb9775a,s*.142,-.005,.002,.4,.9,.7,8); }
   h.bola(r==='bodegas'?.043:.031,r==='bodegas'?0xc8322f:0xd08763,0,-.018,.142,1,.85,1,14);
-  if (r!=='gafas'&&r!=='jefe') for (const s of [-1,1]) { h.bola(.031,0xffffff,s*.05,.032,.112,1,1.12,.7,14); h.bola(.016,0x3a2a1a,s*.047,.03,.131,1,1,.6,10); h.bola(.006,0xffffff,s*.043,.037,.14,1,1,1,6); h.add(new THREE.SphereGeometry(.034,14,6,0,PI*2,0,PI*.42),piel,s*.05,.033,.111,.25,0,0,1,1.1,.75); h.caja(.058,.016,.018,pelo,s*.052,.082,.122,0,s*.25,s*-.28); }
+  if (r!=='gafas'&&r!=='jefe') for (const s of [-1,1]) { if (r==='popeye'&&s>0) { h.tubo([.022,.03,.137],[.052,.022,.138],.007,0x3a2418,6); h.tubo([.052,.022,.138],[.084,.034,.12],.007,0x3a2418,6); h.caja(.062,.018,.02,pelo,.052,.062,.126,0,.25,.2); continue; } h.bola(.031,0xffffff,s*.05,.032,.112,1,1.12,.7,14); h.bola(.016,0x3a2a1a,s*.047,.03,.131,1,1,.6,10); h.bola(.006,0xffffff,s*.043,.037,.14,1,1,1,6); h.add(new THREE.SphereGeometry(.034,14,6,0,PI*2,0,PI*.42),piel,s*.05,.033,.111,.25,0,0,1,1.1,.75); h.caja(.058,.016,.018,pelo,s*.052,.082,.122,0,s*.25,s*-.28); }
   const bigote=()=>{ for (const s of [-1,1]) { h.bola(.034,pelo,s*.03,-.05,.132,1.35,.62,.6,12); h.bola(.02,pelo,s*.075,-.058,.118,1.5,.55,.6,10); } };
   if (r==='bigote'||r==='bodegas'||r==='farru'||r==='encargado') bigote();
   if (r==='farru') for (let i=0;i<9;i++) h.bola(.05,pelo,(i-4)*.03,-.05-(i%2)*.06,-.115,1,1.5,.7,9);
@@ -567,9 +568,13 @@ function crearFerralla(c) {
   if (r==='choto') { for (const s of [-1,1]) h.via([[s*.1,.15,.02],[s*.17,.25,0],[s*.18,.34,-.07],[s*.13,.38,-.14]],.026,0xe6d8b4,9); h.add(new THREE.ConeGeometry(.035,.13,8),0xf0ece0,0,-.18,.1,PI+.3); }
   if (r==='paca') { for (let i=0;i<15;i++) { const a=i*.45-3.1; h.bola(.055,pelo,Math.sin(a)*-.135,-.02-(i%3)*.045,-Math.abs(Math.cos(a))*.09-.02,1,1,1,9); } for (const s of [-1,1]) { h.aro(.026,.006,0xffd21f,s*.145,-.06,.0,0,PI/2); h.bola(.026,0xe86a7a,s*.078,-.03,.115,1,.7,.4,8); } }
   if (r==='pollo') { h.add(new THREE.ConeGeometry(.036,.1,10),0xffb01f,0,-.022,.185,PI/2,0,0,1.1,1,.8); }
-  if (r!=='chimenea'&&r!=='jefe') { h.tubo([.032,-.082,.125],[.043,-.088,.16],.0105,0xd9924a,8); h.tubo([.043,-.088,.16],[.066,-.1,.235],.0105,0xf6f4ee,8); h.bola(.0125,0xff5a14,.067,-.1005,.238,1,1,1,8); }
+  if (r==='popeye') { h.bola(.062,piel,0,-.125,.075,1.15,.85,1,14); h.tubo([.035,-.08,.12],[.07,-.105,.235],.011,0x3a2214,8); h.cil(.032,.026,.07,0x8a5a2c,.07,-.085,.245,0,0,0,14); h.cil(.026,.026,.01,0xff5a14,.07,-.049,.245,0,0,0,12); }
+  if (r!=='chimenea'&&r!=='jefe'&&r!=='popeye') { h.tubo([.032,-.082,.125],[.043,-.088,.16],.0105,0xd9924a,8); h.tubo([.043,-.088,.16],[.066,-.1,.235],.0105,0xf6f4ee,8); h.bola(.0125,0xff5a14,.067,-.1005,.238,1,1,1,8); }
+  if (r==='popeye') { h.media(.147,pelo,0,.035,-.012,1,1,1.03); h.cil(.156,.146,.055,0xffffff,0,.105,0,-.08,0,0,26); h.cil(.159,.157,.016,0x1c3f8f,0,.095,0,-.08,0,0,26); h.bola(.185,0xffffff,0,.165,-.008,1,.36,1.02,24); h.caja(.2,.014,.11,0x1c3f8f,0,.078,.17,.22); h.cil(.026,.026,.012,0xffd21f,0,.112,.157,PI/2,0,0,14); }
+  else {
   h.media(.168,c.casco,0,.05,0,1,1,1.12); h.add(new THREE.CylinderGeometry(.176,.183,.02,28),c.casco,0,.052,.015,0,0,0,1,1,1.17); h.add(new THREE.CylinderGeometry(.13,.13,.016,20,1,false,-PI/2,PI),c.casco,0,.05,.115,.12,0,0,1,1,1.05);
   h.add(new THREE.TorusGeometry(.17,.016,7,20,PI*.72),c.casco,0,.056,0,0,PI/2,PI*.14,1.08,1,1); for (const s of [-1,1]) { h.add(new THREE.TorusGeometry(.158,.009,6,18,PI*.6),c.casco,s*.055,.056,0,0,PI/2,PI*.2,1.08,1,1); h.tubo([s*.14,.04,.03],[s*.075,-.14,.06],.007,0x222222,5); } h.tubo([-.075,-.14,.06],[.075,-.14,.06],.008,0x222222,5); h.cil(.036,.036,.01,0xffffff,0,.13,.158,PI/2-.55,0,0,14); h.cil(.025,.025,.012,0x169447,0,.131,.16,PI/2-.55,0,0,14);
+  }
   if (r==='encargado') for (const s of [-1,1]) h.add(new THREE.TorusGeometry(.173,.012,6,20,PI*.72),0xe0301f,s*.022,.058,0,0,PI/2,PI*.14,1.08,1,1);
   if (r==='planos'||r==='jefe') h.add(new THREE.TorusGeometry(.172,.011,6,30),r==='jefe'?0x7a1515:0xffffff,0,.078,0,PI/2,0,0,1,1.12,1);
   if (r==='punchas') for (let i=0;i<9;i++) { const a=i*PI*2/9, k=i%2?.75:.4; h.tubo([Math.sin(a)*Math.sin(k)*.16,.05+Math.cos(k)*.16,Math.cos(a)*Math.sin(k)*.17],[Math.sin(a)*Math.sin(k)*.27,.05+Math.cos(k)*.29,Math.cos(a)*Math.sin(k)*.28],.013,HIERRO,6,.004); }
